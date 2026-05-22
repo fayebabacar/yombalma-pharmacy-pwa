@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <!--
+    If you are serving your web app in a path other than the root, change the
+    href value below to reflect the base path you are serving from.
+
+    The path provided below has to start and end with a slash "/" in order for
+    it to work correctly.
+
+    For more details:
+    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
+
+    This is a placeholder for base href that will be replaced by the value of
+    the `--base-href` argument provided to `flutter build`.
+  -->
+  <base href="/yombalma-pharmacy-pwa/">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="description" content="yombalmaPharmacy — Application mobile de gestion pharmaceutique au Sénégal">
+  <meta name="keywords" content="pharmacie, Sénégal, médicaments, Wave, Orange Money, commande">
+  <meta name="author" content="Babacar Mbaye FAYE">
+  <meta name="theme-color" content="#00A651">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <!-- iOS PWA meta tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="yombalmaPharmacy">
+  <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icons/Icon-512.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <title>yombalmaPharmacy</title>
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    /* Écran de chargement branded */
+    body { margin: 0; background-color: #00A651; }
+    #loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      background: linear-gradient(135deg, #00A651, #007A3D);
+    }
+    #loading .cross {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      margin-bottom: 24px;
+    }
+    #loading .cross::before,
+    #loading .cross::after {
+      content: '';
+      position: absolute;
+      background: white;
+      border-radius: 6px;
+    }
+    #loading .cross::before { width: 56px; height: 20px; top: 18px; left: 0; }
+    #loading .cross::after  { width: 20px; height: 56px; top: 0; left: 18px; }
+    #loading p {
+      color: rgba(255,255,255,0.85);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      margin: 0;
+    }
+  </style>
+
+</head>
+
+<body>
+  <!-- Écran de chargement affiché pendant que Flutter initialise -->
+  <div id="loading">
+    <div class="cross"></div>
+    <p>yombalmaPharmacy</p>
+  </div>
+
+  <script>
+    // Firebase messaging service worker (notifications web)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("firebase-messaging-sw.js")
+        .catch(function(e) { console.warn("FCM SW:", e); });
+    }
+  </script>
+
+  <script src="flutter.js" defer></script>
+  <script>
+    window.addEventListener('load', function() {
+      document.getElementById('loading').style.display = 'flex';
+      _flutter.loader.load({
+        onEntrypointLoaded: async function(engineInitializer) {
+          const appRunner = await engineInitializer.initializeEngine();
+          document.getElementById('loading').style.display = 'none';
+          await appRunner.runApp();
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
