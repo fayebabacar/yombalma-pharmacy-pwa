@@ -97,9 +97,14 @@
       document.getElementById('loading').style.display = 'flex';
       _flutter.loader.load({
         onEntrypointLoaded: async function(engineInitializer) {
-          const appRunner = await engineInitializer.initializeEngine();
-          document.getElementById('loading').style.display = 'none';
-          await appRunner.runApp();
+          try {
+            const appRunner = await engineInitializer.initializeEngine();
+            document.getElementById('loading').style.display = 'none';
+            await appRunner.runApp();
+          } catch(e) {
+            document.getElementById('loading').innerHTML =
+              '<p style="color:white;font-family:sans-serif;padding:24px;text-align:center">Erreur de démarrage.<br>Veuillez recharger la page.<br><small style="opacity:.7">' + e + '</small></p>';
+          }
         }
       });
     });
